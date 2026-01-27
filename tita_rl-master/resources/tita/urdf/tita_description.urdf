@@ -286,7 +286,7 @@
     <origin rpy="1.5776 -2.4621E-05 1.5708" xyz="0 -0.131 -1.2901E-05"/>
     <parent link="base_link"/>
     <child link="right_leg_1"/>
-    <axis xyz="0 0 -1"/>
+    <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-0.785398" upper="0.785398" velocity="25"/-->
     <!-- <limit effort="60" lower="-0.785398" upper="0.785398" velocity="15"/> -->
     <limit effort="60" lower="-1.5708" upper="1.5708" velocity="15"/>
