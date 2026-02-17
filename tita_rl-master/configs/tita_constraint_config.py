@@ -45,15 +45,28 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
         rot = [0, 0.0, 0.0, 1]  # x, y, z, w [quat]
         lin_vel = [0.0, 0.0, 0.0]  # x, y, z [m/s]
         ang_vel = [0.0, 0.0, 0.0]  # x, y, z [rad/s]       
+        # default_joint_angles = {
+        #         'joint_left_leg_1': 0,
+        #         'joint_right_leg_1': 0,
+
+        #         'joint_left_leg_2': 0.8,
+        #         'joint_right_leg_2': 0.8,
+
+        #         'joint_left_leg_3': -1.5,
+        #         'joint_right_leg_3': -1.5,
+
+        #         'joint_left_leg_4': 0,
+        #         'joint_right_leg_4': 0,
+        # }
         default_joint_angles = {
                 'joint_left_leg_1': 0,
                 'joint_right_leg_1': 0,
 
-                'joint_left_leg_2': 0.8,
-                'joint_right_leg_2': 0.8,
+                'joint_left_leg_2': 1.107,
+                'joint_right_leg_2': 1.107,
 
-                'joint_left_leg_3': -1.5,
-                'joint_right_leg_3': -1.5,
+                'joint_left_leg_3': -2.048,
+                'joint_right_leg_3': -2.048,
 
                 'joint_left_leg_4': 0,
                 'joint_right_leg_4': 0,
@@ -84,8 +97,8 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
 
         class ranges:
             lin_vel_x = [-1.0, 1.0]  # min max [m/s]
-            #lin_vel_y = [-1.0, 1.0]  # min max [m/s]
-            lin_vel_y = [-0.0, 0.0]  # min max [m/s]
+            lin_vel_y = [-1.0, 1.0]  # min max [m/s]
+            #lin_vel_y = [-0.0, 0.0]  # min max [m/s]
             ang_vel_yaw = [-1, 1]  # min max [rad/s]
             heading = [-3.14, 3.14]
 
@@ -107,8 +120,8 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             powers = -2e-5
             #termination = -200
             termination = -220
-            tracking_lin_vel = 1.0
-            tracking_ang_vel = 2.0
+            tracking_lin_vel = 2.0
+            tracking_ang_vel = 1.0
             lin_vel_z = -0.0
             ang_vel_xy = -0.05
             dof_vel = 0.0
@@ -119,7 +132,8 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             feet_stumble = 0.0
             action_rate = -0.01
             action_smoothness= 0
-            stand_still = 0.0
+            # stand_still = 0.0
+            stand_still = -0.5
             #foot_clearance= -0.1
             # orientation=-1.0
             orientation=2.0
@@ -243,7 +257,8 @@ class TitaConstraintRoughCfgPPO( LeggedRobotCfgPPO ):
         algorithm_class_name = 'NP3O'
         max_iterations = 10000000
         num_steps_per_env = 24
-        # resume = True
+        #resume = True
+        #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan27_23-47-31_test_barlowtwins_feetcontact/model_200000.pt'
         resume = False
         # resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan19_00-12-24_test_barlowtwins_feetcontact/model_82500.pt'
         resume_path = None
