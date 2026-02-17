@@ -134,7 +134,7 @@
     <child link="left_leg_1"/>
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-0.785398" upper="0.785398" velocity="25"/-->
-    <limit effort="60" lower="-1.5708" upper="1.5708" velocity="15"/>
+    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/>
   </joint>
   <link name="left_leg_2">
     <inertial>
@@ -179,7 +179,7 @@
     <child link="left_leg_2"/>
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-1.919862" upper="3.490659" velocity="25"/-->
-    <limit effort="60" lower="-1.919" upper="2.618" velocity="15"/>
+    <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/>
   </joint>
   <link name="left_leg_3">
     <inertial>
@@ -221,7 +221,7 @@
     <!--limit effort="60" lower="-2.670354" upper="-0.698132" velocity="25"/-->
     <!-- <limit effort="60" lower="-2.670354" upper="-0.698132" velocity="15"/> -->
     <!-- <limit effort="60" lower="-2.094" upper="0.0" velocity="15"/> -->
-    <limit effort="60" lower="-2.3562" upper="-0.7854" velocity="15"/>
+    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/>
   </joint>
   <link name="left_leg_4">
     <inertial>
@@ -260,7 +260,7 @@
     <parent link="left_leg_3"/>
     <child link="left_leg_4"/>
     <axis xyz="0 0 1"/>
-    <limit effort="7" lower="-999999" upper="999999" velocity="20"/>
+    <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/>
   </joint>
   <link name="right_leg_1">
     <inertial>
@@ -289,7 +289,7 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-0.785398" upper="0.785398" velocity="25"/-->
     <!-- <limit effort="60" lower="-0.785398" upper="0.785398" velocity="15"/> -->
-    <limit effort="60" lower="-1.5708" upper="1.5708" velocity="15"/>
+    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/>
   </joint>
   <link name="right_leg_2">
     <inertial>
@@ -336,7 +336,7 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-1.919862" upper="3.490659" velocity="25"/-->
     <!-- <limit effort="60" lower="-1.919862" upper="3.490659" velocity="15"/> -->
-    <limit effort="60" lower="-1.919" upper="2.618" velocity="15"/>
+    <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/>
   </joint>
   <link name="right_leg_3">
     <inertial>
@@ -379,7 +379,7 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-2.670354" upper="-0.698132" velocity="25"/-->
     <!-- <limit effort="60" lower="-2.670354" upper="-0.698132" velocity="15"/> -->
-    <limit effort="60" lower="-2.3562" upper="-0.7854" velocity="15"/>
+    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/>
   </joint>
   <link name="right_leg_4">
     <inertial>
@@ -419,7 +419,7 @@
     <parent link="right_leg_3"/>
     <child link="right_leg_4"/>
     <axis xyz="0 0 1"/>
-    <limit effort="7" lower="-999999" upper="999999" velocity="20"/>
+    <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/>
   </joint>
 
   <!-- <link
