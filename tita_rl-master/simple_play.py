@@ -75,7 +75,8 @@ def play_on_constraint_policy_runner(args):
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan20_19-04-58_test_barlowtwins_feetcontact', 'model_91000.pt'))
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan27_23-47-31_test_barlowtwins_feetcontact', 'model_200000.pt'))
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_19-05-04_test_barlowtwins_feetcontact', 'model_2000.pt'))
-    model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact', 'model_8000.pt'))
+    # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact', 'model_154000.pt'))
+    model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact', 'model_6000.pt'))
     policy.load_state_dict(model_dict['model_state_dict'])
     policy = policy.to(env.device)
     policy.save_torch_jit_policy('model.pt',env.device)
@@ -118,8 +119,8 @@ def play_on_constraint_policy_runner(args):
         z_vel += torch.square(env.base_lin_vel[:, 2])
         xy_vel += torch.sum(torch.square(env.base_ang_vel[:, :2]), dim=1)
 
-        env.commands[:,0] = 0
-        env.commands[:,1] = 1
+        env.commands[:,0] = 1
+        env.commands[:,1] = 0
         env.commands[:,2] = 0
         env.commands[:,3] = 0
         actions = policy.act_teacher(obs)

@@ -119,7 +119,7 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             torques = 0.0
             powers = -2e-5
             #termination = -200
-            termination = -220
+            termination = -1000
             tracking_lin_vel = 2.0
             tracking_ang_vel = 1.0
             lin_vel_z = -0.0
@@ -133,10 +133,11 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             action_rate = -0.01
             action_smoothness= 0
             # stand_still = 0.0
-            stand_still = -0.5
+            stand_still = -1.0
             #foot_clearance= -0.1
             # orientation=-1.0
             orientation=2.0
+            foot_same_when_moving = 1.0
 
     class domain_rand( LeggedRobotCfg.domain_rand):
         randomize_friction = True
@@ -198,7 +199,7 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             acc_smoothness = 1.1
             #collision = 0.1
             feet_contact_forces = 1.1
-            stumble = 1.1
+            stumble = 3.1
         class d_values:
             pos_limit = 0.0
             torque_limit = 0.0
@@ -259,10 +260,10 @@ class TitaConstraintRoughCfgPPO( LeggedRobotCfgPPO ):
         num_steps_per_env = 24
         #resume = True
         #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan27_23-47-31_test_barlowtwins_feetcontact/model_200000.pt'
-        resume = False
+        resume = True
         # resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan19_00-12-24_test_barlowtwins_feetcontact/model_82500.pt'
-        resume_path = None
-        #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/model_32000.pt'
+        #resume_path = None
+        resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact/model_156000.pt'
 
  
 

@@ -145,7 +145,7 @@ class LeggedRobot(BaseTask):
         self.default_dof_pos = torch.zeros(self.num_dof, dtype=torch.float, device=self.device, requires_grad=False)
         for i in range(self.num_dofs):
             name = self.dof_names[i]
-            print(name)
+            print("name=",name)
             angle = self.cfg.init_state.default_joint_angles[name]
             self.default_dof_pos[i] = angle
             found = False
@@ -1176,9 +1176,10 @@ class LeggedRobot(BaseTask):
         # Penalize non flat base orientation
         # return torch.sum(torch.square(self.projected_gravity[:, :2]), dim=1)
         quat_mismatch = torch.exp(-torch.sum(torch.abs(self.base_euler_xyz[:, :2]), dim=1) * 10)
-        #orientation = torch.exp(-torch.norm(self.projected_gravity[:, :2], dim=1) * 20)
-        orientation = -torch.sum(torch.square(self.projected_gravity[:, :2]), dim=1)
-        return 0.25 * quat_mismatch + orientation
+        orientation = torch.exp(-torch.norm(self.projected_gravity[:, :2], dim=1) * 20)
+        #orientation = -torch.sum(torch.square(self.projected_gravity[:, :2]), dim=1)
+        # return 0.25 * quat_mismatch + orientation
+        return  (quat_mismatch + orientation)/2
 
     def _reward_base_height(self):
         # Penalize base height away from target
@@ -1261,10 +1262,41 @@ class LeggedRobot(BaseTask):
         # Penalize feet hitting vertical surfaces
         return torch.any(torch.norm(self.contact_forces[:, self.feet_indices, :2], dim=2) >\
              5 *torch.abs(self.contact_forces[:, self.feet_indices, 2]), dim=1)
-        
+          
+    # def _reward_stand_still(self):
+    #     # Penalize motion at zero commands
+    #     return torch.sum(torch.abs(self.dof_pos[:, [0,1,2,4,5,6]] - self.default_dof_pos[:, [0,1,2,4,5,6]]), dim=1) * (torch.norm(self.commands[:, :2], dim=1) < 0.1)
     def _reward_stand_still(self):
-        # Penalize motion at zero commands
-        return torch.sum(torch.abs(self.dof_pos[:, [0,1,2,4,5,6]] - self.default_dof_pos[:, [0,1,2,4,5,6]]), dim=1) * (torch.norm(self.commands[:, :2], dim=1) < 0.1)
+        return torch.sum(torch.abs(self.dof_pos[:, [0,4]] - self.default_dof_pos[:, [0,4]]), dim=1) * (torch.norm(self.commands[:, :2], dim=1) < 0.1)
+    
+    def _reward_foot_same_when_moving(self):
+        # 取 base 坐标系下的脚位置
+        cur_footpos_translated = self.foot_positions - self.root_states[:, 0:3].unsqueeze(1)
+        footpos_in_body_frame = torch.zeros(self.num_envs, 2, 3, device=self.device)
+        for i in range(2):
+            footpos_in_body_frame[:, i, :] = quat_rotate_inverse(self.base_quat, cur_footpos_translated[:, i, :])
+        foot_x = footpos_in_body_frame[:, :, 0]  # (num_envs, 2)
+
+        # 判断每只脚是否为摆动脚（未接触地面）
+        contact = self.contact_forces[:, self.feet_indices, 2] > 1.0  # (num_envs, 2)
+        contact_filt = torch.logical_or(contact, self.last_contacts) 
+        #swing_mask = (~contact).float()  # 摆动脚为1，支撑脚为0
+        stance_mask = contact_filt.float()    # 支撑脚为1，摆动脚为0
+
+        # 只在命令速度大于0时奖励
+        #forward_mask = (self.commands[:, 0] > 0).float().unsqueeze(1)  # (num_envs, 1)
+
+        # 摆动脚奖励往前（x>0），支撑脚奖励接近中心（x≈0）
+        #swing_reward = torch.sum(torch.relu(foot_x) * swing_mask * forward_mask, dim=1)
+       
+        # 支撑脚奖励：x坐标越接近越好
+        # 只考虑两只脚都在地面的情况
+        both_stance = (torch.sum(stance_mask, dim=1) == 2).float()
+        stance_x_diff = torch.abs(foot_x[:, 0] - foot_x[:, 1])
+        stance_reward = (-stance_x_diff  + 0.01) * both_stance
+        # reward = swing_reward + 0.1 * stance_reward
+        reward = stance_reward
+        return reward
 
     def _reward_feet_contact_forces(self):
         # penalize high contact forces
@@ -1404,8 +1436,10 @@ class LeggedRobot(BaseTask):
     
     def _cost_stumble(self):
         # Penalize feet hitting vertical surfaces
+        # return 1.*(torch.sum(1.*(torch.norm(self.contact_forces[:, self.feet_indices, :2], dim=2) >\
+        #      5 *torch.abs(self.contact_forces[:, self.feet_indices, 2])), dim=1) > 0.0)
         return 1.*(torch.sum(1.*(torch.norm(self.contact_forces[:, self.feet_indices, :2], dim=2) >\
-             5 *torch.abs(self.contact_forces[:, self.feet_indices, 2])), dim=1) > 0.0)
+             3 *torch.abs(self.contact_forces[:, self.feet_indices, 2])), dim=1) > 0.0)
     
     def _cost_stumble_up(self):
         # Penalize feet hitting vertical surfaces
