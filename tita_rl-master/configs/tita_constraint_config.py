@@ -258,12 +258,13 @@ class TitaConstraintRoughCfgPPO( LeggedRobotCfgPPO ):
         algorithm_class_name = 'NP3O'
         max_iterations = 10000000
         num_steps_per_env = 24
-        #resume = True
+        #resume = False
         #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan27_23-47-31_test_barlowtwins_feetcontact/model_200000.pt'
         resume = True
         # resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan19_00-12-24_test_barlowtwins_feetcontact/model_82500.pt'
         #resume_path = None
-        resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact/model_156000.pt'
+        #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact/model_156000.pt'
+        resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact/model_16500.pt'
 
  
 

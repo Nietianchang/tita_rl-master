@@ -76,7 +76,9 @@ def play_on_constraint_policy_runner(args):
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan27_23-47-31_test_barlowtwins_feetcontact', 'model_200000.pt'))
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_19-05-04_test_barlowtwins_feetcontact', 'model_2000.pt'))
     # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact', 'model_154000.pt'))
-    model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact', 'model_6000.pt'))
+    # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact', 'model_12000.pt'))//好
+    # model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Mar07_11-22-27_test_barlowtwins_feetcontact', 'model_460000.pt'))
+    model_dict = torch.load(os.path.join('/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Mar19_21-07-52_test_barlowtwins_feetcontact', 'model_48000.pt'))
     policy.load_state_dict(model_dict['model_state_dict'])
     policy = policy.to(env.device)
     policy.save_torch_jit_policy('model.pt',env.device)
