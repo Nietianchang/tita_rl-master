@@ -58,6 +58,8 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
         #         'joint_left_leg_4': 0,
         #         'joint_right_leg_4': 0,
         # }
+        
+        #0.35
         default_joint_angles = {
                 'joint_left_leg_1': 0,
                 'joint_right_leg_1': 0,
@@ -71,6 +73,21 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
                 'joint_left_leg_4': 0,
                 'joint_right_leg_4': 0,
         }
+
+        #0.324
+        # default_joint_angles = {
+        #         'joint_left_leg_1': 0,
+        #         'joint_right_leg_1': 0,
+
+        #         'joint_left_leg_2': 1,
+        #         'joint_right_leg_2': 1,
+
+        #         'joint_left_leg_3': -2.18,
+        #         'joint_right_leg_3': -2.18,
+
+        #         'joint_left_leg_4': 0,
+        #         'joint_right_leg_4': 0,
+        # }
 
 
     class control( LeggedRobotCfg.control ):
@@ -114,6 +131,7 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
   
     class rewards( LeggedRobotCfg.rewards ):
         soft_dof_pos_limit = 0.9
+        # base_height_target = 0.324
         base_height_target = 0.35
         class scales( LeggedRobotCfg.rewards.scales ):
             torques = 0.0
@@ -126,7 +144,8 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             ang_vel_xy = -0.05
             dof_vel = 0.0
             dof_acc = -2.5e-7
-            base_height = -1.0
+            base_height = -10.0
+            #base_height = -1e-2
             feet_air_time = 1.0
             collision = -1.0
             feet_stumble = 0.0
@@ -137,7 +156,7 @@ class TitaConstraintRoughCfg( LeggedRobotCfg ):
             #foot_clearance= -0.1
             # orientation=-1.0
             orientation=2.0
-            foot_same_when_moving = 1.0
+            foot_same_when_moving = 5.0
 
     class domain_rand( LeggedRobotCfg.domain_rand):
         randomize_friction = True
@@ -264,7 +283,8 @@ class TitaConstraintRoughCfgPPO( LeggedRobotCfgPPO ):
         # resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Jan19_00-12-24_test_barlowtwins_feetcontact/model_82500.pt'
         #resume_path = None
         #resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb17_20-10-54_test_barlowtwins_feetcontact/model_156000.pt'
-        resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact/model_16500.pt'
+        # resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/Feb19_12-32-59_test_barlowtwins_feetcontact/model_16500.pt'
+        resume_path = '/media/ros207/data/tita_rl-master/tita_rl-master/logs/tita_constraint/init/model_10500.pt'
 
  
 

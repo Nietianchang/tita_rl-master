@@ -140,7 +140,8 @@
     <child link="left_leg_1"/>
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-0.785398" upper="0.785398" velocity="25"/-->
-    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/>
+    <!-- <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/> -->
+    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="10"/>
   </joint>
   <link name="left_leg_2">
     <inertial>
@@ -188,7 +189,8 @@
     <child link="left_leg_2"/>
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-1.919862" upper="3.490659" velocity="25"/-->
-    <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/>
+    <!-- <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/> -->
+    <limit effort="65" lower="-1.919" upper="2.618" velocity="10"/>
   </joint>
   <link name="left_leg_3">
     <inertial>
@@ -201,7 +203,9 @@
       <!-- <inertia ixx="0.00030595" ixy="0.00035537" ixz="-0.00011764" iyy="0.0032009" iyz="1.129E-05" izz="0.0034209"/> -->
       <!-- <inertia ixx="0.006077" ixy="0.00035537" ixz="-0.00011764" iyy="0.002028" iyz="1.129E-05" izz="0.002142" /> -->
       <!-- <inertia ixx="0.00070225" ixy="0" ixz="0" iyy="0.041605" iyz="0" izz="0.04220125" /> -->
-      <inertia ixx="0.00156" ixy="-0.00003" ixz="0.00752" iyy="0.06673" iyz="0" izz="0.06615" />
+      <!-- <inertia ixx="0.00156" ixy="-0.00003" ixz="0.00752" iyy="0.06673" iyz="0" izz="0.06615" /> -->
+      <!-- <inertia ixx="0.0312" ixy="-0.0006" ixz="0.1504" iyy="1.3346" iyz="0" izz="1.323" /> -->
+      <inertia ixx="0.0156" ixy="-0.0" ixz="0.0752" iyy="0.6673" iyz="0.0" izz="0.6615" />
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -215,12 +219,13 @@
       <material name="black"/> -->
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0.09 0 0"/>
       <geometry>
         <!-- <box size="0.2 0.07 0.05"/> -->
         <!-- <box size="0.25 0.07 0.05" /> -->
         <!-- <mesh filename="../meshes/L_3.STL"/> -->
-        <box size="0.28 0.07 0.02" />
+        <!-- <box size="0.28 0.07 0.02" /> -->
+        <box size="0.33 0.07 0.05" />
       </geometry>
     </collision>
   </link>
@@ -233,7 +238,8 @@
     <!--limit effort="60" lower="-2.670354" upper="-0.698132" velocity="25"/-->
     <!-- <limit effort="60" lower="-2.670354" upper="-0.698132" velocity="15"/> -->
     <!-- <limit effort="60" lower="-2.094" upper="0.0" velocity="15"/> -->
-    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/>
+    <!-- <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/> -->
+    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="10"/>
   </joint>
   <link name="left_leg_4">
     <inertial>
@@ -275,7 +281,8 @@
     <parent link="left_leg_3"/>
     <child link="left_leg_4"/>
     <axis xyz="0 0 1"/>
-    <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/>
+    <!-- <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/> -->
+    <limit effort="6.5" lower="-999999" upper="999999" velocity="15"/>
   </joint>
   <link name="right_leg_1">
     <inertial>
@@ -307,7 +314,8 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-0.785398" upper="0.785398" velocity="25"/-->
     <!-- <limit effort="60" lower="-0.785398" upper="0.785398" velocity="15"/> -->
-    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/>
+    <!-- <limit effort="70" lower="-1.5708" upper="1.5708" velocity="15"/> -->
+    <limit effort="70" lower="-1.5708" upper="1.5708" velocity="10"/>
   </joint>
   <link name="right_leg_2">
     <inertial>
@@ -357,7 +365,8 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-1.919862" upper="3.490659" velocity="25"/-->
     <!-- <limit effort="60" lower="-1.919862" upper="3.490659" velocity="15"/> -->
-    <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/>
+    <!-- <limit effort="65" lower="-1.919" upper="2.618" velocity="15"/> -->
+    <limit effort="65" lower="-1.919" upper="2.618" velocity="10"/>
   </joint>
   <link name="right_leg_3">
     <inertial>
@@ -371,7 +380,9 @@
       <!-- <inertia ixx="0.006077" ixy="0.00035537" ixz="-0.00011764" iyy="0.002028" iyz="1.129E-05" izz="0.002142" /> -->
       <!-- <inertia ixx="0.006077" ixy="0.00035537" ixz="0.00011764" iyy="0.002028" iyz="-1.129E-05" izz="0.002142" /> -->
       <!-- <inertia ixx="0.00070225" ixy="0" ixz="0" iyy="0.041605" iyz="0" izz="0.04220125" /> -->
-      <inertia ixx="0.00156" ixy="-0.00005" ixz="-0.00752" iyy="0.06663" iyz="0.00001" izz="0.06606" />
+      <!-- <inertia ixx="0.00156" ixy="-0.00005" ixz="-0.00752" iyy="0.06663" iyz="0.00001" izz="0.06606" /> -->
+      <!-- <inertia ixx="0.0312" ixy="-0.001" ixz="-0.1504" iyy="1.3326" iyz="0.0002" izz="1.3212" /> -->
+      <inertia ixx="0.0156" ixy="-0.0" ixz="-0.0752" iyy="0.6673" iyz="0.0" izz="0.6615" />
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -386,12 +397,13 @@
     </visual>
     <collision>
       <!-- <origin rpy="0 0 -0.131" xyz="0.1 0.021 -0.002"/> -->
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0.09 0 0"/>
       <geometry>
         <!-- <box size="0.2 0.07 0.05"/> -->
         <!-- <box size="0.25 0.07 0.05" /> -->
         <!-- <mesh filename="../meshes/R_3.STL"/> -->
-        <box size="0.28 0.07 0.02" />
+        <!-- <box size="0.28 0.07 0.02" /> -->
+        <box size="0.33 0.07 0.05" />
       </geometry>
     </collision>
   </link>
@@ -403,7 +415,8 @@
     <axis xyz="0 0 1"/>
     <!--limit effort="60" lower="-2.670354" upper="-0.698132" velocity="25"/-->
     <!-- <limit effort="60" lower="-2.670354" upper="-0.698132" velocity="15"/> -->
-    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/>
+    <!-- <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="15"/> -->
+    <limit effort="70" lower="-2.3562" upper="-0.7854" velocity="10"/>
   </joint>
   <link name="right_leg_4">
     <inertial>
@@ -446,7 +459,8 @@
     <parent link="right_leg_3"/>
     <child link="right_leg_4"/>
     <axis xyz="0 0 1"/>
-    <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/>
+    <!-- <limit effort="6.5" lower="-999999" upper="999999" velocity="20"/> -->
+    <limit effort="6.5" lower="-999999" upper="999999" velocity="15"/>
   </joint>
 
   <!-- <link

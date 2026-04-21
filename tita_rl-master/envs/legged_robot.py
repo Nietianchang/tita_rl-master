@@ -1293,7 +1293,8 @@ class LeggedRobot(BaseTask):
         # 只考虑两只脚都在地面的情况
         both_stance = (torch.sum(stance_mask, dim=1) == 2).float()
         stance_x_diff = torch.abs(foot_x[:, 0] - foot_x[:, 1])
-        stance_reward = (-stance_x_diff  + 0.01) * both_stance
+        # stance_reward = (-stance_x_diff  + 0.01) * both_stance
+        stance_reward = (-stance_x_diff  + 0.01)
         # reward = swing_reward + 0.1 * stance_reward
         reward = stance_reward
         return reward
